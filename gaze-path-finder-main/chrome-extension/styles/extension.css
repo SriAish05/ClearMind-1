@@ -1,0 +1,384 @@
+/* ClearMind Chrome Extension Styles */
+
+/* Overlay Widget */
+.cm-widget {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  width: 80px !important;
+  height: 80px !important;
+  border-radius: 50% !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+  color: white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  z-index: 999999 !important;
+  cursor: pointer !important;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+.cm-widget:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Sidebar */
+.cm-sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  height: 100vh !important;
+  width: 320px !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.1) !important;
+  transform: translateX(100%) !important;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  z-index: 999998 !important;
+  backdrop-filter: blur(20px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+.cm-sidebar.open {
+  transform: translateX(0) !important;
+}
+
+.cm-sidebar-header {
+  padding: 24px !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.cm-sidebar-header h2 {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  color: #000 !important;
+}
+
+.cm-sidebar-header button {
+  background: none !important;
+  border: none !important;
+  font-size: 24px !important;
+  cursor: pointer !important;
+  color: #666 !important;
+  padding: 4px !important;
+}
+
+.cm-sidebar-content {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 24px !important;
+}
+
+.cm-setting-group {
+  margin-bottom: 32px !important;
+}
+
+.cm-setting-group h3 {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  margin-bottom: 16px !important;
+  color: #000 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.cm-toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 16px !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-radius: 8px !important;
+  margin-bottom: 12px !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease !important;
+}
+
+.cm-toggle:hover {
+  background: rgba(0, 0, 0, 0.08) !important;
+}
+
+.cm-toggle input[type="checkbox"] {
+  width: 40px !important;
+  height: 20px !important;
+  appearance: none !important;
+  background: #ccc !important;
+  border-radius: 10px !important;
+  position: relative !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease !important;
+}
+
+.cm-toggle input[type="checkbox"]:checked {
+  background: #000 !important;
+}
+
+.cm-toggle input[type="checkbox"]:before {
+  content: '' !important;
+  position: absolute !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  background: white !important;
+  top: 2px !important;
+  left: 2px !important;
+  transition: transform 0.2s ease !important;
+}
+
+.cm-toggle input[type="checkbox"]:checked:before {
+  transform: translateX(20px) !important;
+}
+
+.cm-toggle span {
+  font-size: 14px !important;
+  color: #000 !important;
+  font-weight: 500 !important;
+}
+
+.cm-slider-group {
+  padding: 16px !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-radius: 8px !important;
+}
+
+.cm-slider-group label {
+  display: block !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #000 !important;
+  margin-bottom: 8px !important;
+}
+
+.cm-slider-group input[type="range"] {
+  width: 100% !important;
+  height: 4px !important;
+  background: #ddd !important;
+  border-radius: 2px !important;
+  outline: none !important;
+  appearance: none !important;
+}
+
+.cm-slider-group input[type="range"]::-webkit-slider-thumb {
+  appearance: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  background: #000 !important;
+  cursor: pointer !important;
+}
+
+/* Calibration */
+.cm-calibration-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  z-index: 9999999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+.cm-calibration-content {
+  text-align: center !important;
+  max-width: 600px !important;
+  padding: 40px !important;
+}
+
+.cm-calibration-content h2 {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  margin-bottom: 16px !important;
+  color: #000 !important;
+}
+
+.cm-calibration-content p {
+  font-size: 16px !important;
+  color: #666 !important;
+  margin-bottom: 24px !important;
+}
+
+.cm-calibration-progress {
+  font-size: 14px !important;
+  color: #000 !important;
+  margin-bottom: 32px !important;
+  font-weight: 500 !important;
+}
+
+.cm-calibration-grid {
+  position: relative !important;
+  width: 400px !important;
+  height: 300px !important;
+  border: 2px dashed #ccc !important;
+  border-radius: 8px !important;
+  margin: 0 auto 32px !important;
+  display: none !important;
+}
+
+.cm-calibration-dot {
+  position: absolute !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  background: #666 !important;
+  color: white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.cm-calibration-dot:hover {
+  background: #4CAF50 !important;
+  transform: translate(-50%, -50%) scale(1.2) !important;
+}
+
+.cm-calibration-dot.completed {
+  background: #4CAF50 !important;
+  transform: translate(-50%, -50%) scale(0.8) !important;
+}
+
+#cm-start-calibration {
+  background: #000 !important;
+  color: white !important;
+  border: none !important;
+  padding: 12px 24px !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease !important;
+  font-family: inherit !important;
+}
+
+#cm-start-calibration:hover {
+  background: #333 !important;
+}
+
+/* Zoned Out Alert */
+.cm-zoned-out-alert {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 9999999 !important;
+  text-align: center !important;
+  pointer-events: none !important;
+}
+
+.cm-ripple {
+  position: absolute !important;
+  width: 200px !important;
+  height: 200px !important;
+  border-radius: 50% !important;
+  background: rgba(0, 0, 0, 0.1) !important;
+  animation: cm-ripple 0.6s linear !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+@keyframes cm-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0) !important;
+    opacity: 1 !important;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4) !important;
+    opacity: 0 !important;
+  }
+}
+
+.cm-alert-content {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  animation: cm-fade-in-up 0.3s ease-out !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+@keyframes cm-fade-in-up {
+  0% {
+    transform: translateY(20px) !important;
+    opacity: 0 !important;
+  }
+  100% {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+  }
+}
+
+.cm-alert-content h3 {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  margin-bottom: 8px !important;
+  color: #000 !important;
+}
+
+.cm-alert-content p {
+  font-size: 14px !important;
+  color: #666 !important;
+  margin: 0 !important;
+}
+
+/* Text Adaptations */
+.cm-bionic {
+  font-weight: 700 !important;
+}
+
+.cm-focus-mode * {
+  opacity: 0.3 !important;
+  transition: opacity 0.3s ease !important;
+}
+
+.cm-focus-mode p,
+.cm-focus-mode h1,
+.cm-focus-mode h2,
+.cm-focus-mode h3,
+.cm-focus-mode h4,
+.cm-focus-mode h5,
+.cm-focus-mode h6,
+.cm-focus-mode span,
+.cm-focus-mode .cm-sidebar,
+.cm-focus-mode .cm-widget {
+  opacity: 1 !important;
+}
+
+.cm-high-contrast {
+  filter: contrast(150%) brightness(1.1) !important;
+}
+
+/* Load Chart Placeholder */
+.cm-load-chart {
+  height: 100px !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  color: #666 !important;
+  margin-top: 12px !important;
+}
